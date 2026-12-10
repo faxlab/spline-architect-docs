@@ -1,0 +1,189 @@
+[
+  {
+    "version": "6.3.2",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "Streets presets: save a street look once and reuse it on other networks and on map imports. Plus Preset Tags for curves, custom pieces and streets, faster curves, and PCG clean-up when a volume is deleted.",
+    "highlights": [
+      "**Streets presets.** Save a Streets network's look as a preset (Save Preset in its Details panel, or in the Preset Library) and reuse it. A preset holds the road and junction materials, road surface, texture tile size, lot layers and preset tags, and can also carry the street types, the detail settings, and the lot height and step walls. See [Preset Library](/authoring/preset-library).",
+      "Streets networks get a **Preset** section like Walls. Pick a row in **Data Table Preset** and the network follows it: a later edit of the row, or an Overwrite from the Preset Library, reaches every linked network. Saving a network as a preset links it to the new row. Default Street Type stays editable; set the preset to None to edit everything again. See [Streets Network](/core-actors/streets-network).",
+      "Import Map: choose a **Streets preset** under Roads. The preview shows its look, and the imported network links to it while keeping the map's street types and widths. See [Import Map](/core-actors/import-map).",
+      "**Preset Tags** for Curve, Custom Piece and Streets presets: a tag typed on the preset lands on the actor and on the meshes it makes, and stays through Bake. SA Spawn Curve outputs SA_PresetTags like SA Spawn Wall.",
+      "PCG: deleting a PCG volume, or undoing it while its graph is still generating, removes the Spline Architect output that graph made.",
+      "Curves generate several times faster, with the same result. A PCG graph dropped into the level generates right away.",
+      "Sidewalk curbs keep their bevel at tight corners.",
+      "Blueprint wall pieces without a set size are measured without running their gameplay.",
+      "Import Map: a stopped region download keeps what it already has and resumes.",
+      "AI agents: the mesh tools never overwrite engine or plugin content, and one Undo fully restores a changed mesh."
+    ],
+    "notes": [
+      "Saved data keeps loading; no setting was removed. A Streets network that is not linked to a preset keeps its bake signature, so baked networks do not show \"Preset changed since bake\".",
+      "Reset to Streets Defaults now also removes the network's preset link.",
+      "Deleting a PCG volume now also deletes the Spline Architect output its graph made, as Undo already did. Volumes unloaded by level streaming or World Partition are not affected."
+    ]
+  },
+  {
+    "version": "6.3.1",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "A fix-up release. Import Map downloads work again for parts of a country, with new texture and custom piece height settings.",
+    "highlights": [
+      "Import Map: downloading map data works again for parts of a country (US states, Canadian provinces, regions of Germany, France, the UK and others). If the map server moves its files again, the plugin looks up the region's current address by itself.",
+      "Import Map: when a download or its size check fails, the window says why in plain words and the button reads \"Try again\".",
+      "Floors and roofs: **UV Scale X / Y**, an extra texture scale per direction for planks or tiles that are not square.",
+      "Custom pieces (Segment): **Override Height** with Custom Piece Height makes the piece exactly that tall whatever the wall height is.",
+      "Mirrored walls: a custom piece appears only on its own mirror half.",
+      "Preset Library: no more blank tiles for presets that only place posts or only leave a gap, and thumbnail rendering can no longer stall the editor.",
+      "Baked actors: spline edits on a baked Wall, Building or Curve are refused again in every case."
+    ],
+    "notes": [
+      "Saved data keeps loading; no setting was renamed or removed. UV Scale X / Y defaults to 1 / 1 and Override Height to off.",
+      "Mirrored walls with custom pieces: pieces that were wrongly repeated on the other mirror half disappear. If you relied on the repeats, add the piece on that half.",
+      "Map data already in a project keeps working. A region download left unfinished by 6.3.0 starts over once."
+    ]
+  },
+  {
+    "version": "6.3.0",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "The wall layout update: steel frames, catwalks, stairs and fences on hills without workarounds. Posts that reach the ground, a Steps mode for stairs, stacked walls that follow the joints of the wall below, and level pieces on slopes that sit at their lowest point.",
+    "highlights": [
+      "**Keep Z Height From** (Lowest, Centre, Highest): Keep Z walls on slopes now sit at their lowest point, so a fence panel or slab sinks into the hill at its uphill end instead of floating at the downhill end. Centre is the old behaviour. The shipped Stairs preset now uses Highest, so its first step stands on the ground and its top step is flush with the level above. See [Wall Configuration](/authoring/wall-presets#wall-configuration).",
+      "New Wall Z Handling **Steps**, with **Max Step Height**: every slope becomes a staircase of equal steps, one piece per step, the top step flush with the flat part after it. A 300 cm rise with Max Step Height 20 gives 15 steps of 20 cm. See [Stairs with Steps](/authoring/wall-presets#stairs-with-steps).",
+      "Posts: **Down To Ground**. Stretch hangs each post from where it is placed down to the ground below it, each with its own length; Stack repeats the post mesh downwards until it reaches the ground, with a **Gap** setting (negative overlaps). A post never lands on its own wall or the walls stacked with it. See [posts](/authoring/wall-presets#floors-roofs-posts-and-variation).",
+      "Posts: **Height Only** (under Scale To Wall Height) stretches a post to the wall height without making it thicker.",
+      "Posts: On Corners is now called **Corner Ends** (posts at both ends of the corner zone), and the new **Corner Points** places one post exactly on each corner point. Two posts with the same mesh on the same spot are no longer both placed.",
+      "New Height Mode **Fit Height (Keep Depth)**: pieces stretch to Wall Height and to their slot but keep their modelled depth, and are counted by their modelled length.",
+      "Stacked walls: **Follow Parent Segments**. A stacked wall takes the joints and corners of the wall below it, one piece per bay, and its posts follow the same joints, also when it is set sideways with Inset. Catwalk legs, deck and rails line up on any path.",
+      "Offset Stacked By is now called **Offset Every Floor**, and its tooltip points to Offset By for moving only the wall on top.",
+      "Building layers re-measure their pieces: with Height Override and Length Override off, a preset row uses its tallest and longest piece as they are now, not numbers stored earlier.",
+      "[Apply Shape](/authoring/shapes-spline-tools#shape-library) lists open paths first, then rectangles, buildings and curves. New starter paths: Straight 5 m and 30 m, Zig-Zag 20 m, and a Stair Path to use with Steps."
+    ],
+    "notes": [
+      "Saved data keeps loading; no setting was removed. Corner Ends and Offset Every Floor are new display names only.",
+      "Keep Z walls on sloped splines move down to their lowest end. To get the old height back, set Keep Z Height From to Centre. Flat walls are unchanged.",
+      "Where two post entries with the same mesh placed two identical posts on one spot, only the first entry places one now.",
+      "Built-in Apply Shape entries keep their Shape IDs; their names changed, and the Basic group is now called Rectangles."
+    ]
+  },
+  {
+    "version": "6.2.2",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "A small fix release: baked pieces with short names so deep mesh folders still package, Import Map previews on sloped ground, and corrected tooltips.",
+    "highlights": [
+      "Baked pieces get short names, so meshes in deep folders with long names still package. New setting **Project Settings > Spline Architect > Bake > Baked Mesh Naming**: Source Name In Folder And Piece (default) or Source Name In Folder Only (shortest paths).",
+      "Baking a piece that would still be too long shows a warning pointing at the settings. **Diagnostics > Baked Assets** shows too-long pieces in red and has a Too Long To Package filter.",
+      "Sloped straight wall corners no longer re-bake on every rebuild.",
+      "[Import Map](/core-actors/import-map): the preview of streets and map areas follows sloped ground, the Import button is no longer greyed out, and with Ground heights each building stands on the highest ground under its outline, so entrances no longer sink into a slope.",
+      "Corrected tooltips: Wall Height and Wall Length use the tallest and longest wall piece, Keep Flat levels the wall at the lowest point, and Wall Booleans also cut wall meshes."
+    ],
+    "notes": [
+      "Pieces baked by an earlier version keep working. An old piece with a path too long to package is baked again under the short name on the next rebuild of its actor; Delete Unused removes the old file.",
+      "Floor, roof and street meshes baked in the level cap the actor label at 32 characters in their names, so actors with longer labels get new mesh names."
+    ]
+  },
+  {
+    "version": "6.2.1",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "Streets that climb hills: crossings that tilt, lots that level themselves with step walls, and map imports on real ground heights. Also lighter corners and floors, and levels that open without asking to be saved.",
+    "highlights": [
+      "[Crossings on sloped streets](/core-actors/streets-network#crossings-on-slopes) tilt with the hill, and a climbing street runs through them in one smooth curve instead of a flat shelf at each crossing. Hilltops, valleys and flat networks stay level, and a side street never banks the main road.",
+      "Lot Elevation is now called [Lot Height](/core-actors/streets-network#lot-height-choices), with clearer choices (Follow Slope, Level at Low Side, Level at High Side) and two new ones: **Level at Main Street**, and **Auto**, which follows gentle slopes up to **Auto Slope Limit** (4 %) and uses **Steeper Than the Limit** above it. New networks start on Auto; saved networks keep Follow Slope. SA Subdivide Lots uses the same names.",
+      "[Step Walls](/core-actors/streets-network#step-walls) (under Sidewalks): wherever a lot stands above or below the street beside it, a wall now closes the gap, with its texture kept level along the lot edge. Pick **Step Wall Material** and **Step Wall Texture Height**, or switch it off when your own PCG graph builds those walls. On for new networks, off for saved ones.",
+      "[Import Map](/core-actors/import-map#ground-heights) has a **Ground heights** option (off by default): roads, map areas and buildings are set on real terrain heights, downloaded once per place. Bridges and tunnels span between their ends, and each building stands on the lowest ground under it.",
+      "[SA Get Lots](/pcg/node-reference#sa-get-lots) flags each lot edge that stands above its street (SA_EdgeRaised), and SA_LotElevation reports MainStreet for lots levelled at their main street. SA Filter Spline Edges on SA_EdgeRaised splits a lot outline into raised and sunken runs, for walls and railings.",
+      "**Corner Segment Length** on each Streets lot layer ([Corner Pads](/core-actors/streets-network#sidewalks-and-lot-ground)) sets how long each straight piece of a rounded street corner is. Raise it for lighter meshes on big map imports; 0 keeps today's automatic detail.",
+      "[Flat floors](/authoring/floors-roofs#floor-surface) and flat lot ground in one color are now just their outline, the same clean polygons roofs get. Extra points inside are added only where they change something: an outline that isn't flat, or an Edges Color that differs from the Fill Color. Facade Kit `_Fast` caps get lighter automatically; for other floors and lot layers whose material ignores vertex color, set Edges Color to the Fill Color.",
+      "Opening a level no longer asks you to save it just because its Runtime Spline Architect actors were rebuilt. The rebuild also no longer re-runs the level's PCG graphs, which keep the output saved with the level; press **Generate** on a PCG volume if its presets or meshes changed since the level was last saved. Anything you change while the rebuild runs still counts as unsaved. `sa.KeepLevelCleanAfterLoad 0` brings back the old behavior.",
+      "Opening the same level again in one editor session always rebuilds its Runtime actors; an unrelated update still in progress could skip it before.",
+      "A baked Building's preset source stays locked even when it was empty: assigning a preset table through Python or paste is now put back like every other edit to a baked actor."
+    ],
+    "notes": [
+      "Saved Streets networks keep Follow Slope and have Step Walls off, so their lots look the same after the update. Only new networks start on Auto with Step Walls on. **Reset to Streets Defaults** switches a network to both.",
+      "Sloped streets change in saved networks too: their crossings tilt, and with Z Ramp on Auto a street climbs in one smooth curve instead of levelling out at every point. Flat streets are unchanged.",
+      "Existing imports keep their flat heights. Ground heights applies to imports made with it ticked. Its height data comes from Terrain Tiles, which needs a [credit line](/core-actors/import-map#credit-the-height-data) wherever you show or ship such an import.",
+      "Floors and lot ground rebuild with the lighter outline-only mesh the next time an actor generates; baked output keeps its old mesh until you rebake.",
+      "The 6.2.1 example project reads SA_EdgeRaised and the new Lot Height and Step Walls settings, so it needs this plugin version."
+    ]
+  },
+  {
+    "version": "6.2.0",
+    "date": "2026-11",
+    "engines": "UE 5.8",
+    "summary": "Import real buildings from OpenStreetMap, make fast facade copies of your Building presets, build sloped roofs on irregular footprints, and choose whether baked meshes use Nanite.",
+    "highlights": [
+      "[Import Map](/core-actors/import-map#buildings) brings in the buildings of a real place. Each one becomes a Building in a style from your Building preset tables, with its floors fitted to its map height. Touching buildings, such as row houses, share one wall. Keep one actor per building, one per lot, or one for all, or import footprints only for PCG. Underground buildings are skipped, and **Skip buildings outside lots** leaves out buildings that stand on no street lot. Replacing an import builds its buildings again from the map and does not keep edits.",
+      "The Import Map window is organised into **Roads**, **Areas** and **Buildings** tabs, each with its own limit. The search box suggests places as you type and reads pasted coordinates and plus codes. **Recent** returns to places you visited with their boundaries, and one **Map data** menu holds downloads, files and cleanup. Map data your project already holds is used for you, and downloads and the first reading of a file can be cancelled.",
+      "A mapped area the import cannot use is skipped and listed in Diagnostics, instead of stopping the import.",
+      "Areas and building outlines are read for the place you are looking at and cached in small tiles. There is no multi-gigabyte index to wait for and no Prepare outlines step.",
+      "New PCG node [SA Get Map Buildings](/pcg/node-reference#sa-get-map-buildings) reads imported buildings with their height, style and kind. SA Spawn Building can build each input in its own style and fit its height, and SA Get Lots reports how much of each lot real buildings already cover.",
+      "[Make Facade Kit](/authoring/facade-kit) turns a Building preset into a fast copy made of flat textured planes, for big map imports. Repeated floors share one photo, a Parallax switch makes windows look set into the wall, and a batch can be cancelled.",
+      "Sloped roofs on footprints with narrow wings, notches and nearly parallel walls now get proper hips and valleys instead of a flat roof.",
+      "The new project setting [Baked Mesh Nanite](/production/baking#nanite-on-baked-meshes) (Match Project, Always or Never) decides whether the shapes Spline Architect builds when you bake use Nanite. Lightmap UVs for those shapes follow the project's static lighting setting, copies of your own meshes follow the source mesh's Nanite setting, and Bake and Rebake are faster.",
+      "AI assistants can include buildings when they import a map area.",
+      "Imported Buildings generate several times faster with the same result: a Building takes over the parts its temporary walls generate instead of copying them, and rebuilding a connected stack builds each wall once. The console variables `sa.Building.MoveGeneratedParts` and `sa.Wall.TreeBuildsStackOnce` switch back to the slower path.",
+      "Baking no longer fills the Output Log with `RecomputeNormals: TargetMesh did not have normals to recompute` warnings."
+    ],
+    "notes": [
+      "Baked meshes now follow the project's Nanite setting on the next bake or rebake, and existing bakes stay as they are until then. Set **Baked Mesh Nanite** to **Never** to keep them as before.",
+      "Existing frozen bakes keep their old roofs until you rebake them.",
+      "Old map index files delete themselves. The large area index files that 6.1 kept under Saved/SplineArchitect/MapData are removed after the first successful read of a place, so that folder shrinks without any action from you."
+    ]
+  },
+  {
+    "version": "6.1.0",
+    "date": "2026-10",
+    "engines": "UE 5.8",
+    "summary": "Work with AI assistants, import real streets from OpenStreetMap, keep baked output frozen until you unbake it, and set up Streets from a clearer Details panel.",
+    "highlights": [
+      "Work with AI assistants through Unreal Engine's optional Model Context Protocol plugin. Assistants can place Spline Architect actors, apply presets, edit streets, import map sources, run SA PCG nodes, and convert results through the editor's own tools.",
+      "Import real streets and land areas from OpenStreetMap. Add a map file you already have, or download a regional extract after confirming its size.",
+      "Baked output stays frozen until you unbake it. Presets and spline shape are read-only while baked; moving or rotating the whole actor is still allowed. Editing a shared preset no longer discards other actors' bakes.",
+      "See which actors use a shared preset that changed since their last bake, and update them all with **Rebake out-of-date actors**.",
+      "SA PCG nodes can sample the floor and roof surfaces of baked Walls, Buildings, and Curves. Baked Streets networks restore their PCG data in a game world.",
+      "Streets ships with default appearance settings and portable sidewalk materials. Junctions, sidewalk corners, and sidewalk UVs are cleaner, and viewport editing works the same way across nodes, segments, and junctions.",
+      "A reorganized Streets Network Details panel: **Streets**, **Sidewalks & Lot Ground**, **Lots**, **Output & Baking** and a folded **Advanced** section, with settings named for what they build (Sidewalk Width, Curb Height, Corner Radius). **Reset to Streets Defaults** restores the look of a newly placed network in one undoable step.",
+      "New **Minimum Road Width** on the Streets Network widens every thinner road - including imported map roads - without re-importing. Roads you set by hand keep their width.",
+      "SA Edge Placer's new **Stay Upright** (on by default) keeps buildings and props level on sloped streets instead of tilting with the road.",
+      "SA Get Road Crossings reports **SA_NodeDegree**, so traffic lights and crossing signals go only where three or more roads meet.",
+      "The example project gains **PCG_SA_OSMCity**, a drop-in city graph: drag it onto any Streets network for buildings, parked cars, traffic lights, square-pot street trees, street lights, rooftop water towers, construction sites and alleys, all tuned from the Details panel. **L_SA_OSMCity** shows it on an imported Brooklyn map.",
+      "AI assistants can expose a PCG node's mesh list - or any number or on/off setting - as a graph parameter, so designers swap meshes and tune spacings from the Details panel without opening the graph.",
+      "Fixed: with sidewalks enabled, many lots of an imported map could come out empty; lots too narrow for their sidewalk are now built as plain ground.",
+      "Fixed: Import Map now offers the region download before any map source is set up.",
+      "Lot extrusions gain inset and upper bevel profiles.",
+      "Fixed: SA Edge Placer rows with a Lateral Offset, such as buildings or fences set back behind a sidewalk, ran past lot corners onto the neighbouring sidewalk; they now stop at the inner corner, and with Fit Inside Shape a deep building at a sharp corner no longer reaches into the other street's sidewalk.",
+      "Fixed: thin roof faces could stop street-driven PCG regeneration with a zero edge length."
+    ],
+    "notes": [
+      "New builds target **UE 5.8 only**. The UE 5.5-5.7 downloads stay available as legacy versions and receive no further updates.",
+      "AI tools need Unreal's experimental Model Context Protocol plugin with Toolset Registry and Python support. Ordinary editing does not.",
+      "Bakes made before 6.1 have no preset tracking or surface tags. Rebake them once before sampling their floors and roofs in PCG."
+    ]
+  },
+  {
+    "version": "6.0.1",
+    "date": "2026-09",
+    "engines": "UE 5.5-5.8",
+    "summary": "Undo fixes for spline command buttons.",
+    "highlights": [
+      "Mirror, Flatten, Reverse, Gridify, and Apply Mirror To Spline buttons in the Details panel can now be undone with one Ctrl+Z. Before, undo skipped the button and reverted the edit made before it.",
+      "The Streets Network Details panel no longer shows the raw node and edge arrays."
+    ]
+  },
+  {
+    "version": "6.0.0",
+    "date": "2026-08",
+    "engines": "UE 5.5-5.8",
+    "summary": "The v6 rewrite: Architect Mode, the Preset Library, baking, Streets, and the SA PCG node family.",
+    "highlights": [
+      "Architect Mode for drawing and editing every Spline Architect actor in the viewport.",
+      "Preset Library for saving and reusing Wall, Building, and Curve setups.",
+      "Live preview while you edit, with explicit Bake and Rebake for persistent output.",
+      "Streets Network and Lot Zone actors with Streets Mode (UE 5.8).",
+      "The SA PCG node family for driving cities from Spline Architect data (UE 5.8).",
+      "See [Migrate from v5 to v6](/reference/migration-v6) when upgrading an existing project."
+    ]
+  }
+]

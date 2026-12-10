@@ -1,0 +1,967 @@
+:root {
+  --ifm-color-primary: #176fa9;
+  --ifm-color-primary-dark: #155f90;
+  --ifm-color-primary-darker: #125984;
+  --ifm-color-primary-darkest: #0d486c;
+  --ifm-color-primary-light: #2080bc;
+  --ifm-color-primary-lighter: #2990ca;
+  --ifm-color-primary-lightest: #55a7d8;
+  --ifm-background-color: #f7f9fc;
+  --ifm-heading-color: #14213a;
+  --ifm-font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ifm-font-family-monospace: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --ifm-code-font-size: 91%;
+  --ifm-navbar-height: 4rem;
+  --sa-panel: #ffffff;
+  --sa-border: #dbe3ec;
+  --sa-muted: #526176;
+  --sa-accent: #12a6d9;
+  --docusaurus-highlighted-code-line-bg: rgba(18, 166, 217, 0.12);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #39bdf2;
+  --ifm-color-primary-dark: #1caee8;
+  --ifm-color-primary-darker: #16a4dc;
+  --ifm-color-primary-darkest: #1287b5;
+  --ifm-color-primary-light: #61c9f3;
+  --ifm-color-primary-lighter: #78d1f5;
+  --ifm-color-primary-lightest: #a8e1f8;
+  --ifm-background-color: #101620;
+  --ifm-background-surface-color: #151e2a;
+  --ifm-heading-color: #f4f8fc;
+  --sa-panel: #151e2a;
+  --sa-border: #2a3b4e;
+  --sa-muted: #9eb0c5;
+  --sa-accent: #39bdf2;
+  --docusaurus-highlighted-code-line-bg: rgba(57, 189, 242, 0.15);
+}
+
+.navbar {
+  background: linear-gradient(102deg, #141b55 0%, #126fa7 72%, #12a6d9 100%);
+  box-shadow: 0 4px 22px rgba(9, 27, 54, 0.2);
+}
+
+.navbar__title,
+.navbar__link,
+.navbar-sidebar__brand .navbar__title {
+  color: #fff;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #bdefff;
+}
+
+.navbar__logo img {
+  border-radius: 8px;
+}
+
+.markdown h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.035em;
+}
+
+.markdown h2 {
+  margin-top: 2.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--sa-border);
+}
+
+.markdown h3 {
+  margin-top: 2rem;
+}
+
+.markdown > p:first-of-type {
+  color: var(--sa-muted);
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.markdown img {
+  display: block;
+  max-width: 100%;
+  margin: 1.4rem auto;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 34px rgba(16, 35, 58, 0.12);
+}
+
+.annotated-shot {
+  margin: 1.6rem 0 2rem;
+}
+
+.annotated-shot__image {
+  position: relative;
+}
+
+.annotated-shot__image img {
+  width: 100%;
+  margin: 0;
+}
+
+/* Editor-panel crops: show at 100%, so the text in them is as sharp as in the editor. */
+.annotated-shot--native {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.annotated-shot--native .annotated-shot__image img {
+  width: auto;
+  max-width: 100%;
+}
+
+.annotated-shot--native figcaption {
+  grid-template-columns: 1fr;
+}
+
+.annotated-shot__pin {
+  position: absolute;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #116fa8;
+  box-shadow: 0 2px 12px rgba(4, 18, 35, 0.55);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.annotated-shot figcaption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--sa-border);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--sa-panel);
+  color: var(--sa-muted);
+  font-size: 0.88rem;
+}
+
+.annotated-shot figcaption strong {
+  display: inline-grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-right: 0.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--sa-panel);
+}
+
+.markdown table th {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--sa-panel));
+}
+
+.markdown table td,
+.markdown table th {
+  vertical-align: top;
+}
+
+/* Overview hero: the screenshot is the container; brand and version overlay it. */
+.hero-shot {
+  position: relative;
+  margin: 0.4rem 0 2rem;
+  overflow: hidden;
+  border: 1px solid var(--sa-border);
+  border-radius: 18px;
+}
+
+.markdown .hero-shot img {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-shot__bg {
+  display: block;
+  width: 100%;
+}
+
+.hero-shot__top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: clamp(1.2rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 2rem) 3.2rem;
+  background: linear-gradient(180deg, rgba(8, 18, 34, 0.62) 0%, rgba(8, 18, 34, 0.28) 62%, transparent 100%);
+  text-align: right;
+}
+
+.markdown .hero-shot .hero-shot__logo {
+  width: min(480px, 72%);
+  margin: 0 0 0.9rem auto;
+}
+
+.hero-shot__tagline {
+  margin: 0 0 0.35rem;
+  color: #fff;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(4, 14, 28, 0.7);
+}
+
+.hero-shot__note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-shot__version {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(8, 18, 34, 0.72);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 4vw, 2.7rem);
+  border: 1px solid var(--sa-border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sa-panel) 88%, #1b3d8b) 0%, var(--sa-panel) 70%);
+}
+
+.hero-panel img {
+  align-self: center;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.card-grid > a {
+  min-height: 140px;
+  padding: 1.15rem;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: var(--sa-panel);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.card-grid > a:hover {
+  transform: translateY(-2px);
+  border-color: var(--sa-accent);
+  box-shadow: 0 10px 24px rgba(17, 72, 109, 0.12);
+}
+
+.card-grid strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ifm-heading-color);
+  font-size: 1.05rem;
+}
+
+.small-note {
+  color: var(--sa-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 996px) {
+  .hero-panel {grid-template-columns: 1fr;}
+  .card-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+
+/* A silent looping capture with a slim control bar under it. Compact by default;
+   click the clip to expand. */
+.looping-clip {
+  position: relative;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: var(--sa-panel);
+}
+
+.looping-clip__stage {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.looping-clip--expanded .looping-clip__stage {
+  cursor: zoom-out;
+}
+
+.looping-clip__stage:focus-visible,
+.looping-clip__button:focus-visible,
+.looping-clip__seek:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.looping-clip__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+}
+
+.looping-clip__hint {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 35, 58, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.looping-clip__stage:hover .looping-clip__hint,
+.looping-clip__stage:focus-visible .looping-clip__hint {
+  opacity: 1;
+}
+
+.looping-clip__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.3rem;
+  border-top: 1px solid var(--sa-border);
+}
+
+.looping-clip__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sa-muted);
+  cursor: pointer;
+}
+
+.looping-clip__button:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, transparent);
+  color: var(--ifm-color-primary);
+}
+
+/* Seek bar: played part in the accent colour, the rest in the border colour. */
+.looping-clip__seek {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0 0 0 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--sa-accent) var(--looping-clip-progress, 0%), var(--sa-border) var(--looping-clip-progress, 0%));
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.looping-clip__seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sa-accent);
+  -webkit-appearance: none;
+}
+
+.looping-clip__seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sa-accent);
+}
+/* Text beside a clip. The clip column is the narrower one, so the paragraph reads
+   first; expanding the clip lets it take the whole row. */
+.clip-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+  margin: 1.2rem 0 2rem;
+}
+
+.clip-aside__text > :first-child {margin-top: 0;}
+.clip-aside__text > :last-child {margin-bottom: 0;}
+
+.clip-aside__still {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+}
+
+.clip-aside__zoom {
+  position: relative;
+  display: inline-block;
+  cursor: zoom-in;
+}
+
+.clip-aside__zoom--expanded {
+  cursor: zoom-out;
+}
+
+.clip-aside__zoom:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.clip-aside__zoom:hover .looping-clip__hint,
+.clip-aside__zoom:focus-visible .looping-clip__hint {
+  opacity: 1;
+}
+
+/* Expanded media of either kind takes the whole row. A still at full size keeps
+   its natural width and may exceed the column, so let it scroll rather than squash. */
+.clip-aside--expanded .clip-aside__media,
+.clip-aside__media:has(.looping-clip--expanded) {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+}
+
+.clip-aside--expanded .clip-aside__still {
+  width: auto;
+  max-width: none;
+}
+
+@media (max-width: 620px) {
+  .card-grid {grid-template-columns: 1fr;}
+  .markdown table {display: block; overflow-x: auto;}
+  .hero-panel {padding: 1.15rem;}
+  .annotated-shot__pin {width: 1.55rem; height: 1.55rem; font-size: 0.72rem;}
+  .annotated-shot figcaption {grid-template-columns: 1fr;}
+  .clip-aside {grid-template-columns: 1fr;}
+}
+
+/* Same subject, one setting changed. Labels are text so they follow the theme. */
+.compare {
+  margin: 1.4rem 0 2rem;
+}
+
+.compare__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--compare-cols, 2), minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.compare__panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: var(--sa-panel);
+}
+
+.compare__panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  object-fit: cover;
+}
+
+.compare__label {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 1rem);
+  padding: 0.3rem 0.65rem;
+  border-left: 3px solid var(--sa-accent);
+  border-radius: 6px;
+  background: rgba(10, 22, 36, 0.82);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.compare__label strong {
+  font-size: 0.86rem;
+}
+
+.compare__label span {
+  color: #bfe9fa;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.74rem;
+}
+
+.compare__caption {
+  margin-top: 0.5rem;
+  color: var(--sa-muted);
+  font-size: 0.86rem;
+}
+
+/* A row of numbered steps joined by arrows. */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.1rem;
+  margin: 1.4rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__step {
+  position: relative;
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: var(--sa-panel);
+  color: var(--sa-muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.flow__step strong {
+  color: var(--ifm-font-color-base);
+  font-size: 0.95rem;
+}
+
+.flow__num {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+[data-theme='dark'] .flow__num {
+  color: #04121f;
+}
+
+/* The arrow between two steps: a chevron in the gap on the right. */
+.flow__step:not(:last-child)::after,
+.flow--loop .flow__step:last-child::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -1.55rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 3px solid var(--sa-accent);
+  border-right: 3px solid var(--sa-accent);
+}
+
+.flow--loop .flow__step:last-child::after {
+  opacity: 0.55;
+}
+
+/* A stack of bars, top layer first. */
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 42rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.layers__row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.layers__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, var(--sa-panel));
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.layers__bar--repeat {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--sa-accent) 28%, var(--sa-panel));
+}
+
+.layers__bar em {
+  color: var(--sa-muted);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.layers__text {
+  color: var(--sa-muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 620px) {
+  .compare__grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .flow__step:not(:last-child)::after,
+  .flow--loop .flow__step:last-child::after {display: none;}
+  .layers__row {grid-template-columns: 1fr; gap: 0.2rem;}
+}
+
+/* Axis diagram for modular pieces. */
+.axes-diagram {
+  max-width: 34rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.axes-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.axes-diagram__face {
+  fill: color-mix(in srgb, var(--ifm-color-primary) 14%, var(--sa-panel));
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.axes-diagram__face--top {
+  fill: color-mix(in srgb, var(--ifm-color-primary) 26%, var(--sa-panel));
+}
+
+.axes-diagram__face--side {
+  fill: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--sa-panel));
+}
+
+.axes-diagram__axis {
+  stroke: var(--sa-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.axes-diagram__head {
+  fill: var(--sa-accent);
+}
+
+.axes-diagram__pivot {
+  fill: var(--ifm-font-color-base);
+  stroke: var(--sa-panel);
+  stroke-width: 3;
+}
+
+.axes-diagram__text {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-base);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.axes-diagram__text--pivot {
+  fill: var(--sa-muted);
+  font-weight: 600;
+}
+
+/* Cross-section of a street layer. */
+.street-section {
+  max-width: 42rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.street-section svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.street-section__road {
+  fill: color-mix(in srgb, var(--sa-muted) 40%, var(--sa-panel));
+  stroke: var(--sa-muted);
+  stroke-width: 2;
+}
+
+.street-section__block {
+  fill: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--sa-panel));
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.street-section__sidewalk {
+  fill: color-mix(in srgb, var(--sa-accent) 42%, var(--sa-panel));
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+}
+
+.street-section__curb {
+  stroke: var(--sa-accent);
+  stroke-width: 4;
+}
+
+.street-section__level {
+  stroke: var(--sa-muted);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+}
+
+.street-section__dim {
+  stroke: var(--ifm-font-color-base);
+  stroke-width: 2;
+}
+
+.street-section__leader {
+  stroke: var(--ifm-font-color-base);
+  stroke-width: 1.5;
+}
+
+.street-section__text,
+.street-section__label,
+.street-section__note {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-base);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.street-section__label--on {
+  font-size: 12px;
+}
+
+.street-section__note {
+  fill: var(--sa-muted);
+  font-weight: 600;
+}
+
+/* A PCG node chain: boxes joined by arrows, left to right. */
+.node-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.7rem 2rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.node-chain__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.node-chain__item:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 1.1rem;
+  left: -1.4rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  transform: rotate(45deg);
+  border-top: 3px solid var(--sa-accent);
+  border-right: 3px solid var(--sa-accent);
+}
+
+.node-chain__node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--sa-panel));
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.node-chain__node code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sa-muted);
+  font-size: 0.76rem;
+}
+
+.node-chain__branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--sa-accent);
+}
+
+.node-chain__branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.node-chain__pin {
+  color: var(--sa-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 620px) {
+  .node-chain {flex-direction: column; gap: 1.1rem;}
+  .node-chain__item:not(:first-child)::before {
+    top: -0.85rem;
+    left: 1rem;
+    transform: rotate(135deg);
+  }
+}
+
+/* SA Landscape Patch before/after cross-section. */
+.terrain-diagram {
+  max-width: 46rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.terrain-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.terrain-diagram__ground {
+  fill: color-mix(in srgb, var(--sa-muted) 32%, var(--sa-panel));
+  stroke: var(--sa-muted);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.terrain-diagram__lot {
+  fill: var(--sa-accent);
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+}
+
+.terrain-diagram__title {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-base);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.terrain-diagram__small {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-base);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Lot Zone: lots take the zone whose loop holds their centre. */
+.lot-zone-diagram {
+  max-width: 44rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.lot-zone-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lot-zone-diagram__lot {
+  fill: color-mix(in srgb, var(--sa-muted) 14%, var(--sa-panel));
+  stroke: var(--sa-muted);
+  stroke-width: 1.5;
+}
+
+.lot-zone-diagram__lot--res {
+  fill: color-mix(in srgb, var(--sa-accent) 38%, var(--sa-panel));
+  stroke: var(--sa-accent);
+}
+
+.lot-zone-diagram__lot--com {
+  fill: color-mix(in srgb, #e0902b 40%, var(--sa-panel));
+  stroke: #e0902b;
+}
+
+.lot-zone-diagram__centre {
+  fill: var(--ifm-font-color-base);
+}
+
+.lot-zone-diagram__loop {
+  fill: none;
+  stroke-dasharray: 8 5;
+  stroke-width: 3;
+}
+
+.lot-zone-diagram__loop--res {
+  stroke: var(--sa-accent);
+}
+
+.lot-zone-diagram__loop--com {
+  stroke: #e0902b;
+}
+
+.lot-zone-diagram__text {
+  font-family: var(--ifm-font-family-base);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lot-zone-diagram__text--res {
+  fill: var(--sa-accent);
+}
+
+.lot-zone-diagram__text--com {
+  fill: #e0902b;
+}
+
+.lot-zone-diagram__note {
+  fill: var(--sa-muted);
+  font-family: var(--ifm-font-family-base);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Labels under the picture, for narrow tall panels. */
+.compare--below .compare__label {
+  position: static;
+  max-width: none;
+  border-left: 0;
+  border-top: 3px solid var(--sa-accent);
+  border-radius: 0;
+  padding: 0.35rem 0.5rem;
+}
